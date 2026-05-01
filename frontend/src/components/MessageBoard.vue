@@ -1,23 +1,21 @@
 <template>
   <div class="message-board">
     <div class="board-container">
-      <h3 class="board-title">留言板</h3>
-      
       <div class="input-area">
-        <textarea 
+        <input 
           v-model="newMessage" 
           placeholder="写下你想说的话..."
           class="message-input"
           :disabled="isSubmitting"
           @keydown.ctrl.enter="submitMessage"
-        ></textarea>
+        />
         
         <button 
           @click="submitMessage" 
           :disabled="isSubmitting || !newMessage.trim()"
           class="submit-btn"
         >
-          {{ isSubmitting ? '发送中...' : '发送' }}
+          {{ isSubmitting ? '...' : '发送' }}
         </button>
       </div>
       
@@ -82,61 +80,51 @@ const submitMessage = async () => {
 <style scoped>
 .message-board {
   position: absolute;
-  bottom: 0;
+  bottom: 20px;
   left: 0;
   right: 0;
   z-index: 20;
-  padding: 20px;
+  padding: 0 20px;
 }
 
 .board-container {
-  max-width: 600px;
+  max-width: 400px;
   margin: 0 auto;
-  padding: 20px;
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-}
-
-.board-title {
-  font-size: 18px;
-  font-weight: 600;
-  color: white;
-  margin-bottom: 16px;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
 .input-area {
   display: flex;
-  gap: 12px;
+  gap: 8px;
 }
 
 .message-input {
   flex: 1;
-  min-height: 44px;
-  max-height: 120px;
-  padding: 12px 16px;
-  background: rgba(255, 255, 255, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 12px;
+  height: 36px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
   color: white;
-  font-size: 14px;
+  font-size: 13px;
   font-family: inherit;
-  resize: vertical;
   transition: all 0.3s ease;
   outline: none;
 }
 
 .message-input::placeholder {
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.45);
 }
 
 .message-input:focus {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 .message-input:disabled {
@@ -145,21 +133,21 @@ const submitMessage = async () => {
 }
 
 .submit-btn {
-  padding: 12px 24px;
+  padding: 8px 18px;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
   border: none;
-  border-radius: 12px;
-  font-size: 14px;
+  border-radius: 8px;
+  font-size: 13px;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 3px 12px rgba(102, 126, 234, 0.35);
 }
 
 .submit-btn:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.45);
 }
 
 .submit-btn:active:not(:disabled) {
@@ -172,30 +160,31 @@ const submitMessage = async () => {
 }
 
 .error-message {
-  margin-top: 12px;
-  padding: 10px 16px;
-  background: rgba(255, 77, 77, 0.2);
-  border: 1px solid rgba(255, 77, 77, 0.4);
-  border-radius: 8px;
+  margin-top: 8px;
+  padding: 6px 10px;
+  background: rgba(255, 77, 77, 0.15);
+  border: 1px solid rgba(255, 77, 77, 0.35);
+  border-radius: 6px;
   color: #ff9999;
-  font-size: 13px;
+  font-size: 12px;
   animation: shake 0.5s ease-in-out;
 }
 
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-5px); }
-  75% { transform: translateX(5px); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
 }
 
 /* 响应式设计 */
 @media (max-width: 640px) {
   .message-board {
-    padding: 10px;
+    padding: 0 12px;
+    bottom: 12px;
   }
   
   .board-container {
-    padding: 15px;
+    padding: 10px;
   }
   
   .input-area {

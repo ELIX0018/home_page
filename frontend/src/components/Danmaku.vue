@@ -21,6 +21,10 @@ const props = defineProps({
   height: {
     type: Number,
     default: 33
+  },
+  latestMessage: {
+    type: Object,
+    default: null
   }
 })
 
@@ -130,6 +134,12 @@ watch(() => props.messages, (newMessages, oldMessages) => {
     }
   }
 }, { deep: true })
+
+watch(() => props.latestMessage, (newMsg) => {
+  if (newMsg && newMsg.content) {
+    addDanmaku(newMsg)
+  }
+})
 
 onMounted(async () => {
   await nextTick()

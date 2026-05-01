@@ -11,7 +11,7 @@
     <ParticleBackground :particleCount="50" :color="config.particleColor || '#ffffff'" />
     
     <!-- 弹幕展示区域 -->
-    <Danmaku :messages="messages" :height="33" />
+    <Danmaku :messages="messages" :height="33" :latest-message="latestMessage" />
     
     <!-- 主内容区 -->
     <div class="main-content">
@@ -44,6 +44,7 @@ const config = ref({
 
 // 留言列表
 const messages = ref([])
+const latestMessage = ref(null)
 
 // 加载配置
 const loadConfig = async () => {
@@ -68,6 +69,7 @@ const loadMessages = async () => {
 // 新留言添加时触发
 const onMessageAdded = (newMessage) => {
   messages.value.push(newMessage)
+  latestMessage.value = { ...newMessage, _timestamp: Date.now() }
 }
 
 onMounted(() => {
@@ -108,5 +110,7 @@ onMounted(() => {
   justify-content: center;
   align-items: center;
   padding: 20px;
+  padding-bottom: 120px;
+  box-sizing: border-box;
 }
 </style>
